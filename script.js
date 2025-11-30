@@ -33,11 +33,10 @@ fetch("/questions")
     .then(res => res.json())
     .then(data => {
 
-        // Shuffle all questions (50)
+       
         let shuffled = shuffleArray(data);
 
-        // Select only 15 random questions
-        questions = shuffled.slice(0, 15);
+               questions = shuffled.slice(0, 15);
 
         localStorage.setItem("total", questions.length);
 
@@ -49,10 +48,9 @@ fetch("/questions")
 function showQuestion() {
     const q = questions[index];
 
-    // Fix for HTML tags being hidden (use textContent)
-    document.getElementById("question").textContent = q.question;
+        document.getElementById("question").textContent = q.question;
 
-    // Render options safely
+    
     let optHtml = "";
     q.options.forEach((opt, i) => {
         optHtml += `
@@ -71,7 +69,7 @@ function selectOption(selectedIndex) {
         score++;
     }
 
-    // Disable further clicking
+ 
     document.querySelectorAll(".option").forEach(o => {
         o.style.pointerEvents = "none";
         o.style.opacity = "0.6";
